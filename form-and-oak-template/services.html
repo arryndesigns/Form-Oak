@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore fictional interior design packages and try the demo booking experience.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#414d36">
+  <title>Interior design services | Form &amp; Oak</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/services-page.js" defer></script>
+</head>
+<body data-page="services">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="container section service-hero">
+      <div><p class="eyebrow">Form & Oak design studio</p><h1>Good design starts with you.</h1><p>From a single corner to a whole room, our design services help you turn ideas into a cohesive space. Choose the level of support that feels right for your project.</p><div class="button-row"><a href="#packages" class="btn">Explore packages</a><a href="#booking" class="btn btn-outline">Book a demo session</a></div></div>
+      <img src="images/studio.webp" alt="Studio worktable with samples and design drawings" fetchpriority="high">
+    </section>
+    <section id="packages" class="section container"><div class="section-heading"><div><p class="eyebrow">Our services</p><h2>Design your way.</h2><p>Three ways to make your space work better, look better and feel more personal.</p></div></div><div id="service-packages" class="service-grid"></div></section>
+    <section class="section" style="background:var(--sand)"><div class="container"><div class="section-heading"><div><h2>How it works.</h2></div></div><div class="steps"><article class="step"><h3>Tell us about your space</h3><p>Start with a package and a conversation about the room, the goals and the feeling you want to create.</p></article><article class="step"><h3>Explore the direction</h3><p>We bring ideas together into a considered design concept, balancing practicality with your personal style.</p></article><article class="step"><h3>Bring it home</h3><p>Leave with actionable ideas, a clear plan and the confidence to make your space your own.</p></article></div></div></section>
+    <section id="booking" class="container section form-layout">
+      <div><p class="eyebrow">Start your project</p><h2>Book a design session.</h2><p style="margin-top:20px">Choose a package, pick a date and tell us what you'd like to work on. This is a simulated booking, with no real appointments.</p></div>
+      <form id="booking-form" class="form-card"><h2>Session details</h2><div class="notice">Demo only. Please use fictional details; nothing is sent to a server.</div>
+        <label class="field">Design package<select required id="service-select" name="service"></select></label>
+        <div class="form-row"><label class="field">Preferred date<input required name="date" id="booking-date" type="date"></label><label class="field">Preferred time<select required name="time"><option value="">Select a time</option><option>10:00</option><option>13:00</option><option>15:30</option></select></label></div>
+        <label class="field">Room type<select required name="room"><option value="">Choose a room</option><option>Living room</option><option>Bedroom</option><option>Dining room</option><option>Home office</option><option>Other</option></select></label>
+        <label class="field">Project focus<select name="focus"><option>Furniture and layout</option><option>Colour and materials</option><option>Lighting and styling</option><option>Complete refresh</option></select></label>
+        <button class="btn btn-wide" type="submit">Request demo booking</button><p class="form-status" id="booking-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><div class="container section-tight">This interactive demo requires JavaScript. <a href="index.html">Return home</a>.</div></noscript>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo enquiry form and answers to common questions about Form & Oak.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#414d36">
+  <title>Contact and help | Form &amp; Oak</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/contact-page.js" defer></script>
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="page-lead"><div class="container"><p class="eyebrow">Contact & help</p><h1>Let's talk.</h1><p>Questions about a product, a design package or the shopping experience? Start here.</p></div></section>
+    <section class="container section form-layout">
+      <div><h2>How can we help?</h2><p style="margin-top:20px">Choose a topic and send a simulated enquiry. If you're ready to explore an interior design package, you can also use our demo booking form.</p><div class="button-row"><a href="services.html#booking" class="btn btn-outline">Book a design session</a></div></div>
+      <form id="contact-form" class="form-card"><h2>Send an enquiry</h2><div class="notice">This fictional website does not send emails. Please do not enter real personal information.</div>
+        <label class="field">Enquiry topic<select required name="topic"><option value="">Choose a topic</option><option>Product information</option><option>Delivery and returns</option><option>Interior design services</option><option>General help</option></select></label>
+        <label class="field">Message (fictional details only)<textarea required maxlength="600" rows="5" placeholder="Write a sample enquiry…"></textarea></label>
+        <button class="btn btn-wide" type="submit">Send demo enquiry</button><p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="container section faq-layout"><div><p class="eyebrow">Frequently asked questions</p><h2>Good to know.</h2></div><div class="faq">
+      <details><summary>Can I actually order a product?</summary><p>No. This is a fictional e-commerce design concept. The basket and checkout work as a simulation, but nothing will be purchased or shipped.</p></details>
+      <details><summary>What are the demo delivery options?</summary><p>For the purposes of the demo, standard delivery is free and express delivery is £15. You can select an option during checkout.</p></details>
+      <details><summary>Can I book a real design appointment?</summary><p>No, the design service booking form simulates the process. It does not contact a designer or reserve an appointment.</p></details>
+      <details><summary>What happens to my basket?</summary><p>Basket contents are saved in your browser's local storage. You can change quantities, remove products and complete a simulated order.</p></details>
+      <details><summary>Does this website store my personal details?</summary><p>No personal information is requested for checkout. Demo enquiry and booking details are processed only on the page and are not sent to a server.</p></details>
+    </div></section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><div class="container section-tight">This interactive demo requires JavaScript. <a href="index.html">Return home</a>.</div></noscript>
+</body>
+</html>

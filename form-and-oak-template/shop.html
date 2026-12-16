@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and filter the Form & Oak furniture and lighting collection.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#414d36">
+  <title>Shop the collection | Form &amp; Oak</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/shop-page.js" defer></script>
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="page-lead"><div class="container"><p class="eyebrow">Furniture & lighting</p><h1>The collection.</h1><p>Natural textures, grounded colours and everyday essentials. Find the pieces that feel right for your home.</p></div></section>
+    <section class="container section-tight">
+      <div class="filter-bar">
+        <div class="filter-tabs" aria-label="Product category"><button class="filter-tab" type="button" data-category="All" aria-pressed="true">All pieces</button><button class="filter-tab" type="button" data-category="Seating" aria-pressed="false">Seating</button><button class="filter-tab" type="button" data-category="Tables" aria-pressed="false">Tables</button><button class="filter-tab" type="button" data-category="Lighting" aria-pressed="false">Lighting</button></div>
+        <div class="filter-controls"><label>Search<input id="search" type="search" placeholder="Search products"></label><label>Sort by<select id="sort"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A–Z</option></select></label></div>
+      </div>
+      <p id="results-count" class="results-count" role="status"></p><div id="shop-products" class="product-grid"></div>
+      <div class="section-tight"><p class="small">All products and prices are examples for this interactive concept.</p></div>
+    </section>
+    <section class="dark-section section-tight"><div class="container cta-bar"><div><h2>Need a little direction?</h2><p>Explore our personal interior design services.</p></div><a class="btn btn-light" href="services.html">Explore services</a></div></section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><div class="container section-tight">This interactive demo requires JavaScript. <a href="index.html">Return home</a>.</div></noscript>
+</body>
+</html>

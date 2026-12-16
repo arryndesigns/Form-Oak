@@ -1,0 +1,18 @@
+document.addEventListener('DOMContentLoaded',()=>{
+  const target=document.getElementById('checkout-content');
+  function render(){
+    const items=shop.read();
+    if(!items.length){target.innerHTML='<div class="empty-state"><h2>Your basket is empty.</h2><p>Add a product before trying the demo checkout.</p><a class="btn" href="shop.html">Browse products</a></div>';return;}
+    target.innerHTML=`<div class="basket-layout"><form id="checkout-form" class="form-card"><h2>Delivery details</h2><div class="notice">This is a simulated checkout. The sample customer below is fictional. No actual delivery or payment will occur.</div><div class="form-row"><label class="field">First name<input value="Alex" readonly></label><label class="field">Last name<input value="Sample" readonly></label></div><label class="field">Demo address<input readonly value="123 Example Lane, London"></label><label class="field">Demo postcode<input readonly value="XX1 1XX"></label><h3 class="checkout-section-title">Delivery method</h3><div class="radio-option"><input type="radio" name="delivery" id="standard" value="0" checked><label for="standard">Standard delivery · Free</label></div><div class="radio-option"><input type="radio" name="delivery" id="express" value="15"><label for="express">Express delivery · £15.00</label></div><h3 class="checkout-section-title">Payment</h3><div class="notice">Demo payment method selected. No credit card or other financial details are needed.</div><label style="display:flex;gap:10px;align-items:start;font-size:.9rem;margin-bottom:20px"><input type="checkbox" required style="width:18px;min-height:18px;accent-color:var(--olive)">I understand this is a fictional order and no payment will be taken.</label><button class="btn btn-wide" type="submit">Place demo order</button></form><aside class="summary-card"><h2>Order summary</h2><div class="checkout-products">${items.map(item=>`<div class="checkout-item"><span>${shop.getProduct(item.id).name} × ${item.quantity}</span><strong>${shop.money(shop.getProduct(item.id).price*item.quantity)}</strong></div>`).join('')}</div><div class="summary-line"><span>Subtotal</span><strong>${shop.money(shop.total())}</strong></div><div class="summary-line"><span>Delivery</span><span id="delivery-price">Free</span></div><div class="summary-line summary-total"><span>Total</span><span id="order-total">${shop.money(shop.total())}</span></div><a class="text-link" href="basket.html">Edit basket</a></aside></div>`;
+    const form=document.getElementById('checkout-form');
+    form.addEventListener('change',()=>{const delivery=Number(new FormData(form).get('delivery'));document.getElementById('delivery-price').textContent=delivery?shop.money(delivery):'Free';document.getElementById('order-total').textContent=shop.money(shop.total()+delivery);});
+    form.addEventListener('submit',e=>{
+      e.preventDefault();if(!shop.count()){render();return;}
+      const delivery=Number(new FormData(form).get('delivery')),total=shop.total()+delivery,count=shop.count(),ref='DEMO-'+Date.now().toString(36).toUpperCase().slice(-7);
+      shop.save([]);
+      target.innerHTML=`<section class="confirmation" tabindex="-1"><div class="checkmark" aria-hidden="true">✓</div><h2>Thank you, Alex.</h2><p>Your simulated order has been confirmed.</p><p><strong>Reference: ${ref}</strong><br>${count} ${count===1?'item':'items'} · ${shop.money(total)}</p><p>No payment was taken and no items will be delivered.</p><a href="shop.html" class="btn">Continue shopping</a></section>`;
+      target.querySelector('.confirmation').focus();window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+  window.addEventListener('storage',render);render();
+});
